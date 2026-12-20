@@ -7,7 +7,8 @@ import type {
   TestStringResponse,
 } from "./types";
 
-const API_BASE = "/api";
+const envBase = (import.meta as any).env?.VITE_API_BASE as string | undefined;
+const API_BASE = envBase ? envBase.replace(/\/+$/, "") : "/api";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, init);

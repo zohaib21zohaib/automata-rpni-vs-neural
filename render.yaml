@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: automata-rpni-vs-neural
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: SKIP_ML_WARMUP
+        value: "1"

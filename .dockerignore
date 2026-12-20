@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+frontend/node_modules
+frontend/dist
+*.tsbuildinfo
+/benchmark_results.json
+backend/data/smoke_*.json
+TOA-Project
+colab
+.env
+*.log
+.DS_Store

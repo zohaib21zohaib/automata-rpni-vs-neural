@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import json
+import os
 from pathlib import Path
 import threading
 from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .core.data_gen import DatasetBundle, generate_abbadingo_dataset
@@ -34,8 +37,9 @@ def _warm_import_ml() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    t = threading.Thread(target=_warm_import_ml, daemon=True)
-    t.start()
+    if os.getenv("SKIP_ML_WARMUP", "0") != "1":
+        t = threading.Thread(target=_warm_import_ml, daemon=True)
+        t.start()
     yield
 
 
@@ -325,3 +329,39 @@ def api_test_string(req: TestStringRequest) -> Dict[str, Any]:
         "extracted": state.extracted_dfa.run_trace(s) if state.extracted_dfa else None,
     }
     return result
+
+
+# ---------------------------------------------------------------------------
+# Unified Full-Stack Serving (for Docker / Render / Hugging Face Spaces)
+# ---------------------------------------------------------------------------
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
+GUIDE_HTML = PROJECT_ROOT / "PROJECT_GUIDE_ROMAN_URDU.html"
+
+
+@app.get("/guide", include_in_schema=False)
+def serve_guide():
+    if GUIDE_HTML.is_file():
+        return FileResponse(GUIDE_HTML)
+    raise HTTPException(status_code=404, detail="Guide HTML not found")
+
+
+if FRONTEND_DIST.is_dir():
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    _dist_resolved = FRONTEND_DIST.resolve()
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+        if full_path:
+            candidate = (FRONTEND_DIST / full_path).resolve()
+            if _dist_resolved in candidate.parents and candidate.is_file():
+                return FileResponse(candidate)
+        index_file = FRONTEND_DIST / "index.html"
+        if index_file.is_file():
+            return FileResponse(index_file)
+        raise HTTPException(status_code=404, detail="Frontend build not found")
