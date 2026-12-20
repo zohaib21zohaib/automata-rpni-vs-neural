@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Complete 0%–100% Visual Guide: RPNI vs Neural Networks (Roman Urdu)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-soft: #111827;
+    --card: #151e31;
+    --card-2: #0f172a;
+    --border: #253149;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.16);
+    --sky: #38bdf8;
+    --sky-soft: rgba(56, 189, 248, 0.16);
+    --purple: #a855f7;
+    --code-bg: #090e1a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  body.light {
+    --bg: #f1f5f9;
+    --bg-soft: #ffffff;
+    --card: #ffffff;
+    --card-2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #4f46e5;
+    --accent-soft: rgba(79, 70, 229, 0.1);
+    --green-soft: rgba(16, 185, 129, 0.12);
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --red-soft: rgba(244, 63, 94, 0.12);
+    --sky-soft: rgba(14, 165, 233, 0.12);
+    --code-bg: #e2e8f0;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: 100vh;
+  }
+  aside.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .brand {
+    padding: 6px 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .brand h1 {
+    font-size: 15px;
+    margin: 4px 0 2px;
+    line-height: 1.3;
+  }
+  .brand p {
+    font-size: 12px;
+    margin: 0;
+    color: var(--muted);
+  }
+  nav.toc {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  nav.toc a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    transition: all 0.15s;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  nav.toc a:hover, nav.toc a.active {
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 600;
+  }
+  nav.toc .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  main {
+    padding: 28px 36px 80px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(16,185,129,0.12));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .hero .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    margin-bottom: 10px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+  .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .val { font-size: 20px; font-weight: 800; margin-top: 2px; font-family: ui-monospace, Consolas, monospace; }
+  section.chapter {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 18px;
+  }
+  .ch-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ch-pill {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .ch-header h2 { margin: 0; font-size: 21px; }
+  h3 { margin: 18px 0 8px; font-size: 16px; color: var(--text); }
+  p { margin: 8px 0 12px; }
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .callout.green { border-color: var(--green); background: var(--green-soft); }
+  .callout.amber { border-color: var(--amber); background: var(--amber-soft); }
+  .callout.red { border-color: var(--red); background: var(--red-soft); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 12px 0; }
+  .mini-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .mini-card h4 { margin: 0 0 6px; font-size: 14px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--card-2); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tag-green { background: var(--green-soft); color: var(--green); }
+  .tag-red { background: var(--red-soft); color: var(--red); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .tag-sky { background: var(--sky-soft); color: var(--sky); }
+  .svg-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+  .svg-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .svg-caption { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  /* Interactive Parity Simulator */
+  .sim-panel {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .sim-controls input {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 14px;
+    width: 180px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-green { background: var(--green); border-color: var(--green); color: #052e16; }
+  .btn:hover { opacity: 0.9; }
+  .sim-log {
+    margin-top: 10px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  /* Member Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab-content {
+    display: none;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .tab-content.active { display: block; }
+  /* Viva Accordion */
+  .viva-search {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+  details.qa {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  details.qa summary {
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+  details.qa summary::-webkit-details-marker { display: none; }
+  details.qa summary::before { content: "Q  "; color: var(--accent); font-family: ui-monospace, monospace; }
+  details.qa .ans {
+    padding: 0 14px 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    nav.toc { flex-direction: row; flex-wrap: wrap; }
+    main { padding: 18px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="kicker">Theory of Automata · Study Guide</div>
+      <h1>RPNI vs Neural Networks</h1>
+      <p>0% se 100% Aasaan Visual Guide (Roman Urdu)</p>
+    </div>
+    <nav class="toc" id="toc">
+      <a href="#ch1"><span class="num">1</span>Project Kya & Kyun Hai?</a>
+      <a href="#ch2"><span class="num">2</span>Automata Basic ABC + Simulator</a>
+      <a href="#ch3"><span class="num">3</span>Abbadingo & 2×/5× Test</a>
+      <a href="#ch4"><span class="num">4</span>PTA, RPNI, EDSM & L*</a>
+      <a href="#ch5"><span class="num">5</span>RNN, LSTM & Transformer</a>
+      <a href="#ch6"><span class="num">6</span>DFA Extraction & Equiv BFS</a>
+      <a href="#ch7"><span class="num">7</span>Tech Stack & File Map</a>
+      <a href="#ch8"><span class="num">8</span>5 Members Demo Guide</a>
+      <a href="#ch9"><span class="num">9</span>Real 20-Target Results</a>
+      <a href="#ch10"><span class="num">10</span>Top 12 Viva Q&amp;A</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn">☀ Switch to Light Mode</button>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <span class="badge">Zero Prerequisite · Complete Offline Guide</span>
+      <h2>Learning Automata from Examples: RPNI vs Neural Networks</h2>
+      <p>Agar Theory of Automata mushkil lagta hai aur abhi tak project ki 0% samajh hai, to ye interactive visual guide aapko ek <strong>secret digital lock</strong> ki kahani se shuru karke <strong>har algorithm, har file, har chart aur har viva sawaal</strong> bilkul aasaan Roman Urdu mein samjha degi.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="label">Random Targets</div><div class="val" style="color:var(--accent)">20 DFAs</div></div>
+        <div class="stat"><div class="label">EDSM Accuracy (N=1000)</div><div class="val" style="color:var(--green)">99.92%</div></div>
+        <div class="stat"><div class="label">RPNI Exact Recovery</div><div class="val" style="color:var(--sky)">65%</div></div>
+        <div class="stat"><div class="label">EDSM Exact Recovery</div><div class="val" style="color:var(--green)">75%</div></div>
+        <div class="stat"><div class="label">Mod-5 Transformer Drop</div><div class="val" style="color:var(--red)">100→50.5%</div></div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter" id="ch1">
+      <div class="ch-header"><span class="ch-pill">Chapter 1</span><h2>Ye Project Hai Kya Aur Kyun Banaya Gaya Hai?</h2></div>
+      <p>Soch lo aapke samne ek <strong>secret digital lock</strong> hai jis par sirf 2 buttons hain: <code>0</code> aur <code>1</code>. Andar ka qanoon (machine/circuit) nazar nahi aata. Aapko sirf kuch examples milte hain:</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Examples (Labelled Strings)</h4>
+          <p class="mono" style="margin:4px 0">"" &nbsp;&nbsp; → <span class="tag tag-green">ACCEPT (+1)</span><br>"11" &nbsp;→ <span class="tag tag-green">ACCEPT (+1)</span><br>"101" → <span class="tag tag-green">ACCEPT (+1)</span><br>"1" &nbsp;&nbsp; → <span class="tag tag-red">REJECT (0)</span><br>"100" → <span class="tag tag-red">REJECT (0)</span></p>
+        </div>
+        <div class="mini-card">
+          <h4>Asal Goal (Grammatical Inference)</h4>
+          <p style="font-size:13.5px;margin:4px 0">Sirf in examples ko dekh kar andar chhupa hua qanoon <strong>(DFA)</strong> wapas banana! Yahan qanoon tha: <em>"agar <code>1</code> even dafa aaye to lock khulta hai."</em></p>
+          <p style="font-size:13px;color:var(--muted);margin:6px 0 0">Muqabla: <strong>Purani Automata Theory (RPNI/EDSM)</strong> vs <strong>Modern AI (RNN/LSTM/Transformer)</strong> + AI ke dimagh se wapas DFA nikalna!</p>
+        </div>
+      </div>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 860 270" width="860" height="270" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- Target DFA -->
+          <rect x="20" y="102" width="140" height="66" rx="10" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="2"/>
+          <text x="90" y="130" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">1. Target DFA</text>
+          <text x="90" y="149" text-anchor="middle" fill="#94a3b8" font-size="11">5–50 States / Parity</text>
+          <!-- Data Gen -->
+          <line x1="160" y1="135" x2="195" y2="135" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr1)"/>
+          <rect x="200" y="95" width="150" height="80" rx="10" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="275" y="122" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">2. Dataset Splits</text>
+          <text x="275" y="141" text-anchor="middle" fill="#94a3b8" font-size="11">Train (≤L) · Std (≤L)</text>
+          <text x="275" y="158" text-anchor="middle" fill="#f59e0b" font-size="11">2× Len · 5× Len Test</text>
+          <!-- Branches -->
+          <path d="M350 118 C385 118, 385 60, 412 60" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr1)"/>
+          <path d="M350 152 C385 152, 385 205, 412 205" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr1)"/>
+          <!-- Classical -->
+          <rect x="418" y="20" width="185" height="82" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2"/>
+          <text x="510" y="45" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">Classical Branch</text>
+          <text x="510" y="65" text-anchor="middle" fill="currentColor" font-size="11.5">PTA → RPNI &amp; EDSM</text>
+          <text x="510" y="84" text-anchor="middle" fill="#a855f7" font-size="11">+ L* Active Oracle (100%)</text>
+          <!-- Neural -->
+          <rect x="418" y="160" width="185" height="90" rx="10" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2"/>
+          <text x="510" y="185" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">Neural Branch (PyTorch)</text>
+          <text x="510" y="205" text-anchor="middle" fill="currentColor" font-size="11.5">Vanilla RNN · LSTM</text>
+          <text x="510" y="222" text-anchor="middle" fill="currentColor" font-size="11.5">Transformer Encoder</text>
+          <text x="510" y="239" text-anchor="middle" fill="#38bdf8" font-size="10.5">RNN → K-Means Extracted DFA</text>
+          <!-- Merge to Eval -->
+          <path d="M603 60 C635 60, 635 120, 668 120" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr1)"/>
+          <path d="M603 205 C635 205, 635 150, 668 150" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr1)"/>
+          <!-- Dashboard -->
+          <rect x="674" y="86" width="166" height="98" rx="10" fill="rgba(168,85,247,0.16)" stroke="#a855f7" stroke-width="2"/>
+          <text x="757" y="114" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3. Compare &amp; Prove</text>
+          <text x="757" y="135" text-anchor="middle" fill="#94a3b8" font-size="11">Exact BFS Equiv Test</text>
+          <text x="757" y="152" text-anchor="middle" fill="#94a3b8" font-size="11">Counterexample String</text>
+          <text x="757" y="169" text-anchor="middle" fill="#10b981" font-size="11">5-Module Dashboard</text>
+        </svg>
+        <div class="svg-caption">Figure 1: Poore project ka End-to-End Pipeline (ek hi dataset par Classical vs Neural comparison).</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter" id="ch2">
+      <div class="ch-header"><span class="ch-pill">Chapter 2</span><h2>Theory of Automata ki Basic ABC + Live Simulator</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>Aasaan Roman Urdu Matlab</th><th>Project Misaal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Alphabet (Σ)</strong></td><td>Allowed buttons jo machine parh sakti hai</td><td><code>{"0", "1"}</code></td></tr>
+            <tr><td><strong>String</strong></td><td>Buttons ki sequence</td><td><code>"0101"</code>, <code>"1110"</code></td></tr>
+            <tr><td><strong>Empty String (ε)</strong></td><td>Koi button nahi dabaya (length 0)</td><td><code>""</code> (UI par <code>ε</code>)</td></tr>
+            <tr><td><strong>State (q0, q1...)</strong></td><td>Machine ki current memory/mode</td><td><code>q0</code> = Even 1s, <code>q1</code> = Odd 1s</td></tr>
+            <tr><td><strong>Start Arrow (→)</strong></td><td>Shuru hone wali state</td><td>Green incoming arrow on <code>q0</code></td></tr>
+            <tr><td><strong>Accept State</strong></td><td><strong>Double circle</strong> — yahan rukna = PASS (+1)</td><td><code>q0</code> in Parity-2</td></tr>
+            <tr><td><strong>Reject State</strong></td><td><strong>Single circle</strong> — yahan rukna = FAIL (0)</td><td><code>q1</code> in Parity-2</td></tr>
+            <tr><td><strong>Deterministic</strong></td><td>Har state se <code>0</code> ka 1 pakka arrow, <code>1</code> ka 1 pakka arrow</td><td>No guessing / no ambiguity!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Khud Try Karein: Interactive Parity-2 DFA Simulator ("Even Number of 1s")</h3>
+      <div class="sim-panel">
+        <div class="sim-controls">
+          <input id="simInput" type="text" value="101" placeholder="0 aur 1 likhein..." />
+          <button class="btn btn-primary" onclick="runParitySim()">Run Trace</button>
+          <button class="btn" onclick="setSim('')">ε (Empty)</button>
+          <button class="btn" onclick="setSim('101')">101 (Accept)</button>
+          <button class="btn" onclick="setSim('100')">100 (Reject)</button>
+          <button class="btn" onclick="setSim('11011')">11011 (Accept)</button>
+        </div>
+        <svg id="paritySvg" viewBox="0 0 560 190" width="560" height="190" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;max-width:100%;">
+          <defs>
+            <marker id="pArr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#94a3b8"/>
+            </marker>
+            <marker id="pStart" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+              <path d="M0,0 L8,3.5 L0,7 z" fill="#10b981"/>
+            </marker>
+          </defs>
+          <!-- Start arrow -->
+          <line x1="70" y1="108" x2="128" y2="108" stroke="#10b981" stroke-width="3" marker-end="url(#pStart)"/>
+          <text x="90" y="96" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">START</text>
+          <!-- q0 self loop 0 -->
+          <path d="M152,72 C135,16 205,16 188,72" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArr)"/>
+          <text x="170" y="26" fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">0</text>
+          <!-- q1 self loop 0 -->
+          <path d="M372,72 C355,16 425,16 408,72" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArr)"/>
+          <text x="390" y="26" fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">0</text>
+          <!-- q0 -> q1 on 1 -->
+          <path d="M206,96 Q280,58 352,96" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArr)"/>
+          <text x="280" y="69" fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">1</text>
+          <!-- q1 -> q0 on 1 -->
+          <path d="M352,120 Q280,158 206,120" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArr)"/>
+          <text x="280" y="156" fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">1</text>
+          <!-- q0 Accept node -->
+          <circle id="nodeQ0" cx="170" cy="108" r="36" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="3"/>
+          <circle cx="170" cy="108" r="29" fill="none" stroke="#10b981" stroke-width="1.8"/>
+          <text x="170" y="106" fill="currentColor" font-size="15" font-weight="700" font-family="monospace" text-anchor="middle">q0</text>
+          <text x="170" y="122" fill="#10b981" font-size="9.5" font-weight="700" text-anchor="middle">ACCEPT</text>
+          <!-- q1 Reject node -->
+          <circle id="nodeQ1" cx="390" cy="108" r="36" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" stroke-width="2.5"/>
+          <text x="390" y="106" fill="currentColor" font-size="15" font-weight="700" font-family="monospace" text-anchor="middle">q1</text>
+          <text x="390" y="122" fill="#f43f5e" font-size="9.5" font-weight="700" text-anchor="middle">REJECT</text>
+        </svg>
+        <div class="sim-log" id="simLog">Click "Run Trace" to watch Parity-2 DFA trace your string step-by-step!</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card"><h4><code>mod-3</code> (3 states)</h4><p style="font-size:13px;color:var(--muted);margin:0">Accept agar <code>1</code> ki ginti 3 par divide ho.</p></div>
+        <div class="mini-card"><h4><code>mod-5</code> (5 states)</h4><p style="font-size:13px;color:var(--muted);margin:0">Accept agar <code>1</code> ki ginti 5 par divide ho.</p></div>
+        <div class="mini-card"><h4><code>even-0-odd-1</code> (4 states)</h4><p style="font-size:13px;color:var(--muted);margin:0">Even <code>0</code>s AUR odd <code>1</code>s dono zaroori.</p></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter" id="ch3">
+      <div class="ch-header"><span class="ch-pill">Chapter 3</span><h2>Abbadingo Dataset &amp; 2× / 5× Length Generalization</h2></div>
+      <p><strong>School Exam Misaal:</strong> Agar bachay ko sirf <strong>1-digit addition</strong> sikhayi jaye (<code>Train</code>), to <strong>1-digit naye sawal</strong> (<code>Standard Test</code>) ratta laga kar bhi solve ho sakte hain. Magar <strong>2-digit (<code>2×</code>)</strong> aur <strong>5-digit (<code>5×</code>)</strong> sawal sirf wahi solve karega jis ne <strong>asal rule</strong> seekha ho!</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 760 155" width="760" height="155" xmlns="http://www.w3.org/2000/svg">
+          <text x="16" y="34" fill="currentColor" font-size="12.5" font-weight="700">Train (L ≤ 12)</text>
+          <rect x="175" y="18" width="120" height="24" rx="6" fill="#6366f1"/>
+          <text x="305" y="34" fill="#94a3b8" font-size="12">50, 100, 250, 500, 1000 labelled strings</text>
+
+          <text x="16" y="68" fill="currentColor" font-size="12.5" font-weight="700">Standard Test</text>
+          <rect x="175" y="52" width="120" height="24" rx="6" fill="#10b981"/>
+          <text x="305" y="68" fill="#94a3b8" font-size="12">Unseen strings (same length ≤ L)</text>
+
+          <text x="16" y="102" fill="currentColor" font-size="12.5" font-weight="700">2× Length Test</text>
+          <rect x="175" y="86" width="240" height="24" rx="6" fill="#f59e0b"/>
+          <text x="425" y="102" fill="#94a3b8" font-size="12">Length ≈ 2L (double unseen length)</text>
+
+          <text x="16" y="136" fill="currentColor" font-size="12.5" font-weight="700">5× Length Test</text>
+          <rect x="175" y="120" width="540" height="24" rx="6" fill="#f43f5e"/>
+          <text x="445" y="136" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">Length ≈ 5L (Ratta Fail, Asal Rule Pass!)</text>
+        </svg>
+        <div class="svg-caption">Figure 2: 4 disjoint Abbadingo splits — ek bhi training string test sets mein repeat nahi hoti.</div>
+      </div>
+      <div class="callout amber">
+        <strong>Balanced Target DFAs:</strong> Har random DFA (5–50 states) ko short aur long strings par <code>25%–75%</code> balanced rakha jata hai taake koi model sirf "hamesha Reject bolo" keh kar fake accuracy na le sake.
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter" id="ch4">
+      <div class="ch-header"><span class="ch-pill">Chapter 4</span><h2>Classical Algorithms: PTA, RPNI, EDSM &amp; Angluin's L*</h2></div>
+      <div class="svg-box">
+        <svg viewBox="0 0 820 220" width="820" height="220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="mArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- Left: PTA -->
+          <text x="155" y="22" fill="currentColor" font-size="13" font-weight="700" text-anchor="middle">Step 1: PTA (Prefix Tree)</text>
+          <line x1="155" y1="60" x2="90" y2="112" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <line x1="155" y1="60" x2="220" y2="112" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <line x1="90" y1="126" x2="65" y2="178" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <line x1="220" y1="126" x2="195" y2="178" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <line x1="220" y1="126" x2="260" y2="178" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <!-- Nodes -->
+          <circle cx="155" cy="54" r="20" fill="rgba(244,63,94,0.28)" stroke="#f43f5e" stroke-width="2.5"/>
+          <text x="155" y="58" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">q0(+)</text>
+          <circle cx="90" cy="118" r="19" fill="rgba(56,189,248,0.26)" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="90" y="122" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">q1</text>
+          <circle cx="220" cy="118" r="19" fill="rgba(56,189,248,0.26)" stroke="#38bdf8" stroke-width="2.2"/>
+          <text x="220" y="122" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">q2(-)</text>
+          <circle cx="65" cy="186" r="17" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.8"/>
+          <text x="65" y="190" fill="currentColor" font-size="10.5" text-anchor="middle">q3(-)</text>
+          <circle cx="195" cy="186" r="17" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.8"/>
+          <text x="195" y="190" fill="currentColor" font-size="10.5" text-anchor="middle">q4(-)</text>
+          <circle cx="260" cy="186" r="17" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2"/>
+          <text x="260" y="190" fill="currentColor" font-size="10.5" text-anchor="middle">q5(+)</text>
+          <!-- Center: Merge Check -->
+          <line x1="295" y1="115" x2="345" y2="115" stroke="#94a3b8" stroke-width="2" marker-end="url(#mArr)"/>
+          <rect x="352" y="46" width="230" height="60" rx="10" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" stroke-width="1.8"/>
+          <text x="467" y="70" fill="#f43f5e" font-size="12" font-weight="700" text-anchor="middle">✕ CONFLICT (REJECT)</text>
+          <text x="467" y="89" fill="currentColor" font-size="11" text-anchor="middle">Merge (q0+, q2-) → + aur - takraye!</text>
+          <rect x="352" y="122" width="230" height="64" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.8"/>
+          <text x="467" y="146" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">✓ CONSISTENT (MERGE)</text>
+          <text x="467" y="165" fill="currentColor" font-size="11" text-anchor="middle">RPNI: pehla valid | EDSM: highest score</text>
+          <!-- Right: Final Compact DFA -->
+          <line x1="588" y1="115" x2="628" y2="115" stroke="#94a3b8" stroke-width="2" marker-end="url(#mArr)"/>
+          <text x="720" y="22" fill="currentColor" font-size="13" font-weight="700" text-anchor="middle">Step 2: Learned DFA</text>
+          <path d="M686,98 Q720,66 756,98" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <path d="M756,130 Q720,162 686,130" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mArr)"/>
+          <circle cx="670" cy="114" r="24" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2.5"/>
+          <circle cx="670" cy="114" r="18" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="670" y="118" fill="currentColor" font-size="12" font-weight="700" text-anchor="middle">q0</text>
+          <circle cx="770" cy="114" r="24" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-width="2"/>
+          <text x="770" y="118" fill="currentColor" font-size="12" font-weight="700" text-anchor="middle">q1</text>
+          <text x="720" y="75" fill="currentColor" font-size="11" font-family="monospace" text-anchor="middle">1</text>
+          <text x="720" y="160" fill="currentColor" font-size="11" font-family="monospace" text-anchor="middle">1</text>
+          <text x="720" y="195" fill="#94a3b8" font-size="11" text-anchor="middle">RED = Pakkay · BLUE = Frontier</text>
+        </svg>
+        <div class="svg-caption">Figure 3: PTA se RED/BLUE state merging (Determinization Folding + Conflict Reject).</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>RPNI (Canonical Order)</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0">Sab se chhota <strong>BLUE</strong> state uthata hai aur pehle consistent <strong>RED</strong> state se merge kar deta hai. Agar kisi se na jure → BLUE ko RED promote kar deta hai.</p>
+        </div>
+        <div class="mini-card">
+          <h4>EDSM (Blue-Fringe)</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0">Saare <strong>RED × BLUE pairs</strong> ka <strong>Evidence Score</strong> (matched <code>+</code>/<code>+</code> ya <code>-</code>/<code>-</code> pairs) ginta hai aur sab se mazboot saboot wala merge chunta hai → <strong>75% exact recovery!</strong></p>
+        </div>
+        <div class="mini-card">
+          <h4>Angluin's L* (Oracle)</h4>
+          <p style="font-size:13px;color:var(--muted);margin:0">Active learner jo teacher se <strong>Membership</strong> aur <strong>Equivalence Queries</strong> pooch kar hamesha <strong>100% Exact DFA</strong> dhoond leta hai (Upper Bound).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter" id="ch5">
+      <div class="ch-header"><span class="ch-pill">Chapter 5</span><h2>Neural Sequence Models: RNN, LSTM &amp; Transformer</h2></div>
+      <p>AI models ko letters samajh nahi aate, is liye pehle har string ko tokens (<code>PAD=0, '0'=1, '1'=2, BOS=3</code>) aur vectors (Embeddings) mein badla jata hai.</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 820 205" width="820" height="205" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="nArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- RNN/LSTM row -->
+          <rect x="20" y="16" width="380" height="172" rx="12" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.6"/>
+          <text x="210" y="42" fill="#f59e0b" font-size="13.5" font-weight="700" text-anchor="middle">Vanilla RNN &amp; LSTM (Step-by-Step Memory)</text>
+          <rect x="42" y="82" width="66" height="44" rx="8" fill="rgba(56,189,248,0.18)" stroke="#38bdf8"/>
+          <text x="75" y="109" fill="currentColor" font-size="12" font-family="monospace" text-anchor="middle">BOS→h0</text>
+          <line x1="108" y1="104" x2="132" y2="104" stroke="#94a3b8" stroke-width="2" marker-end="url(#nArr)"/>
+          <rect x="136" y="82" width="66" height="44" rx="8" fill="rgba(56,189,248,0.18)" stroke="#38bdf8"/>
+          <text x="169" y="109" fill="currentColor" font-size="12" font-family="monospace" text-anchor="middle">'0'→h1</text>
+          <line x1="202" y1="104" x2="226" y2="104" stroke="#94a3b8" stroke-width="2" marker-end="url(#nArr)"/>
+          <rect x="230" y="82" width="66" height="44" rx="8" fill="rgba(56,189,248,0.18)" stroke="#38bdf8"/>
+          <text x="263" y="109" fill="currentColor" font-size="12" font-family="monospace" text-anchor="middle">'1'→h2</text>
+          <line x1="296" y1="104" x2="318" y2="104" stroke="#94a3b8" stroke-width="2" marker-end="url(#nArr)"/>
+          <rect x="322" y="82" width="58" height="44" rx="8" fill="rgba(16,185,129,0.22)" stroke="#10b981"/>
+          <text x="351" y="109" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">p≥0.5?</text>
+          <text x="210" y="160" fill="#94a3b8" font-size="11.5" text-anchor="middle">DFA jaisa loop! LSTM mein extra Gates + Cell State.</text>
+
+          <!-- Transformer box -->
+          <rect x="422" y="16" width="378" height="172" rx="12" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" stroke-width="1.6"/>
+          <text x="611" y="42" fill="#f43f5e" font-size="13.5" font-weight="700" text-anchor="middle">Transformer Encoder (Parallel Attention)</text>
+          <rect x="444" y="64" width="334" height="36" rx="8" fill="rgba(99,102,241,0.16)" stroke="#6366f1"/>
+          <text x="611" y="87" fill="currentColor" font-size="12" font-family="monospace" text-anchor="middle">[BOS, '0', '1', '0'] + Sine/Cos Pos Waves</text>
+          <line x1="611" y1="100" x2="611" y2="116" stroke="#94a3b8" stroke-width="2" marker-end="url(#nArr)"/>
+          <rect x="444" y="120" width="334" height="34" rx="8" fill="rgba(168,85,247,0.16)" stroke="#a855f7"/>
+          <text x="611" y="141" fill="currentColor" font-size="11.5" text-anchor="middle">2× Pre-LN Self-Attention → BOS + Mean Pool → p</text>
+          <text x="611" y="172" fill="#f43f5e" font-size="11" font-weight="700" text-anchor="middle">5× unseen position waves par fail! (Mod-5: 100% → 50.5%)</text>
+        </svg>
+        <div class="svg-caption">Figure 4: Step-by-step Recurrent Memory (RNN/LSTM) vs Parallel Positional Attention (Transformer).</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="chapter" id="ch6">
+      <div class="ch-header"><span class="ch-pill">Chapter 6</span><h2>RNN-to-DFA Extraction &amp; Exact Equivalence BFS</h2></div>
+      <div class="svg-box">
+        <svg viewBox="0 0 820 205" width="820" height="205" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="eArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- Hidden space cloud -->
+          <rect x="18" y="20" width="215" height="164" rx="12" fill="rgba(99,102,241,0.08)" stroke="#6366f1"/>
+          <text x="125" y="42" fill="currentColor" font-size="12" font-weight="700" text-anchor="middle">1. RNN Hidden Space (PCA 2D)</text>
+          <circle cx="72" cy="96" r="28" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-dasharray="4 3"/>
+          <circle cx="65" cy="90" r="4" fill="#10b981"/><circle cx="79" cy="100" r="4" fill="#10b981"/><circle cx="70" cy="108" r="4" fill="#10b981"/>
+          <circle cx="176" cy="96" r="28" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-dasharray="4 3"/>
+          <circle cx="168" cy="88" r="4" fill="#f43f5e"/><circle cx="182" cy="102" r="4" fill="#f43f5e"/><circle cx="174" cy="109" r="4" fill="#f43f5e"/>
+          <line x1="125" y1="54" x2="125" y2="168" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="125" y="160" fill="#f59e0b" font-size="10.5" text-anchor="middle">Partition: p ≥ 0.5 vs p &lt; 0.5</text>
+
+          <line x1="234" y1="102" x2="274" y2="102" stroke="#94a3b8" stroke-width="2" marker-end="url(#eArr)"/>
+          <!-- K-Means -> DFA -->
+          <rect x="280" y="34" width="215" height="136" rx="12" fill="rgba(16,185,129,0.08)" stroke="#10b981"/>
+          <text x="387" y="58" fill="currentColor" font-size="12" font-weight="700" text-anchor="middle">2. K-Means → Minimal DFA</text>
+          <text x="387" y="82" fill="#94a3b8" font-size="11" text-anchor="middle">Har cluster = 1 DFA state</text>
+          <text x="387" y="102" fill="#94a3b8" font-size="11" text-anchor="middle">Majority vote transitions</text>
+          <text x="387" y="122" fill="#94a3b8" font-size="11" text-anchor="middle">Pick k via Fidelity + Silhouette</text>
+          <text x="387" y="144" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">Hopcroft Minimization</text>
+
+          <line x1="495" y1="102" x2="535" y2="102" stroke="#94a3b8" stroke-width="2" marker-end="url(#eArr)"/>
+          <!-- Product Automaton BFS -->
+          <rect x="540" y="20" width="260" height="164" rx="12" fill="rgba(168,85,247,0.1)" stroke="#a855f7"/>
+          <text x="670" y="44" fill="currentColor" font-size="12" font-weight="700" text-anchor="middle">3. Product Automaton BFS</text>
+          <text x="670" y="68" fill="#94a3b8" font-size="11" text-anchor="middle">Start pair: (q0_Target, q0_Learned)</text>
+          <rect x="562" y="82" width="216" height="36" rx="7" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+          <text x="670" y="104" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">Sab match → 100% EQUIVALENT (∞)</text>
+          <rect x="562" y="128" width="216" height="40" rx="7" fill="rgba(245,158,11,0.16)" stroke="#f59e0b"/>
+          <text x="670" y="145" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">Mismatch → Shortest Counterexample</text>
+          <text x="670" y="160" fill="currentColor" font-size="10.5" font-family="monospace" text-anchor="middle">e.g. "01101"</text>
+        </svg>
+        <div class="svg-caption">Figure 5: Partitioned K-Means Extraction (zero 1-state collapse) + Mathematical Equivalence Check.</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="chapter" id="ch7">
+      <div class="ch-header"><span class="ch-pill">Chapter 7</span><h2>Tech Stack &amp; Codebase File Map</h2></div>
+      <div class="svg-box">
+        <svg viewBox="0 0 820 148" width="820" height="148" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="aArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <rect x="18" y="34" width="185" height="82" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="110" y="64" fill="currentColor" font-size="13" font-weight="700" text-anchor="middle">Frontend (:5173)</text>
+          <text x="110" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">React + Vite + Tailwind</text>
+          <text x="110" y="100" fill="#94a3b8" font-size="11" text-anchor="middle">Recharts + SVG Graph</text>
+          <line x1="203" y1="75" x2="262" y2="75" stroke="#94a3b8" stroke-width="2" marker-end="url(#aArr)"/>
+          <text x="232" y="66" fill="#94a3b8" font-size="10" text-anchor="middle">REST</text>
+          <rect x="268" y="34" width="180" height="82" rx="10" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="2"/>
+          <text x="358" y="64" fill="currentColor" font-size="13" font-weight="700" text-anchor="middle">Backend (:8000)</text>
+          <text x="358" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">FastAPI + Uvicorn</text>
+          <text x="358" y="100" fill="#94a3b8" font-size="11" text-anchor="middle">backend/main.py</text>
+          <line x1="448" y1="75" x2="504" y2="75" stroke="#94a3b8" stroke-width="2" marker-end="url(#aArr)"/>
+          <rect x="510" y="18" width="142" height="52" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+          <text x="581" y="42" fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle">Core Engine</text>
+          <text x="581" y="58" fill="#94a3b8" font-size="10" text-anchor="middle">PyTorch + sklearn</text>
+          <rect x="510" y="80" width="142" height="52" rx="10" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+          <text x="581" y="104" fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle">JSON Results</text>
+          <text x="581" y="120" fill="#94a3b8" font-size="10" text-anchor="middle">benchmark_results</text>
+          <line x1="696" y1="106" x2="656" y2="106" stroke="#f59e0b" stroke-width="2" marker-end="url(#aArr)"/>
+          <rect x="700" y="80" width="102" height="52" rx="10" fill="rgba(245,158,11,0.2)" stroke="#f59e0b"/>
+          <text x="751" y="103" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">Colab T4</text>
+          <text x="751" y="119" fill="#94a3b8" font-size="10" text-anchor="middle">.ipynb GPU</text>
+        </svg>
+        <div class="svg-caption">Figure 6: Full-Stack Architecture — React UI ↔ FastAPI API ↔ Python Engine &amp; Colab GPU JSON.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File Path</th><th>Zimmedari (Aasaan Roman Urdu)</th></tr></thead>
+          <tbody>
+            <tr><td><code>backend/core/dfa.py</code></td><td>DFA data structure, validation, balanced random generator (5–50s), parity/mod targets, Hopcroft minimization, BFS equivalence test.</td></tr>
+            <tr><td><code>backend/core/data_gen.py</code></td><td>Abbadingo-style 4 disjoint splits (<code>train</code>, <code>std</code>, <code>2x</code>, <code>5x</code>) aur length histogram.</td></tr>
+            <tr><td><code>backend/core/rpni.py</code></td><td>PTA tree builder, determinization folding, fast-fail conflict check, RPNI merge playback trace.</td></tr>
+            <tr><td><code>backend/core/edsm.py</code></td><td>Blue-Fringe Evidence-Driven State Merging aur RPNI comparison metrics.</td></tr>
+            <tr><td><code>backend/core/lstar.py</code></td><td>Angluin's L* active learning upper bound (teacher/oracle queries).</td></tr>
+            <tr><td><code>backend/core/neural_models.py</code></td><td>PyTorch Vanilla RNN, LSTM, Pre-LN Transformer Encoder, vectorized tensor batching.</td></tr>
+            <tr><td><code>backend/core/extraction.py</code></td><td>Decision-boundary-partitioned K-Means extractor, silhouette + fidelity sweep, PCA 2D projection.</td></tr>
+            <tr><td><code>backend/core/benchmark_runner.py</code></td><td><code>--mode smoke</code> aur <code>--mode full</code> benchmark runner.</td></tr>
+            <tr><td><code>backend/main.py</code></td><td>FastAPI REST server (lazy ML warm-import for fast startup).</td></tr>
+            <tr><td><code>colab/train_and_extract.ipynb</code></td><td>Zero-dependency Google Colab GPU notebook jo JSON download karta hai.</td></tr>
+            <tr><td><code>frontend/src/App.tsx</code> &amp; <code>modules/*</code></td><td>5-module executive React dashboard (Dark/Light toggle + auto-reconnect).</td></tr>
+            <tr><td><code>start.bat</code></td><td>One-click Windows launcher (backend <code>:8000</code> + frontend <code>:5173</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="chapter" id="ch8">
+      <div class="ch-header"><span class="ch-pill">Chapter 8</span><h2>5 Modules — 5 Members Presentation Guide</h2></div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event,'m1')">Member 1 · Dataset</button>
+        <button class="tab-btn" onclick="openTab(event,'m2')">Member 2 · RPNI</button>
+        <button class="tab-btn" onclick="openTab(event,'m3')">Member 3 · EDSM &amp; L*</button>
+        <button class="tab-btn" onclick="openTab(event,'m4')">Member 4 · Neural</button>
+        <button class="tab-btn" onclick="openTab(event,'m5')">Member 5 · Extraction</button>
+      </div>
+      <div id="m1" class="tab-content active">
+        <h3 style="margin-top:0">Module 1: Dataset Studio (Member 1)</h3>
+        <p><strong>Demo:</strong> Random DFA (8 states, 150 train) dikhayein → <code>Parity-2</code> ya <code>Mod-3</code> select karke <strong>Generate Target &amp; Split</strong> click karein → length histogram mein <code>2×</code> / <code>5×</code> gap dikhayein.</p>
+        <p><strong>Viva Script:</strong> <em>"Mera module minimal balanced target DFAs (5–50 states) aur Abbadingo-style 4 disjoint splits banata hai. 2× aur 5× splits check karti hain ke model ne asal rule seekha hai ya ratta lagaya hai."</em></p>
+      </div>
+      <div id="m2" class="tab-content">
+        <h3 style="margin-top:0">Module 2: RPNI Lab (Member 2)</h3>
+        <p><strong>Demo:</strong> <strong>Run RPNI on Active Dataset</strong> → Play/slider se <code>merge_accepted</code> (green), <code>merge_rejected</code> (conflict), aur <code>promote</code> (sky blue) dikhayein → <strong>Final DFA</strong> + Live String Tester.</p>
+        <p><strong>Viva Script:</strong> <em>"RPNI pehle PTA tree banata hai, phir RED/BLUE states ko canonical order mein merge karta hai. Jahan + aur - example takraye wahan merge reject hota hai."</em></p>
+      </div>
+      <div id="m3" class="tab-content">
+        <h3 style="margin-top:0">Module 3: EDSM Blue-Fringe (Member 3)</h3>
+        <p><strong>Demo:</strong> <strong>Run EDSM vs RPNI</strong> (L* checked) → bar chart compare karein → Evidence Score Log par click karke kisi bhi Blue-Fringe snapshot ko live inspect karein.</p>
+        <p><strong>Viva Script:</strong> <em>"RPNI pehla valid merge blindly leta hai; EDSM saare RED×BLUE pairs ka evidence score gin kar sab se mazboot merge chunta hai, is liye 75% vs 65% exact recovery deta hai."</em></p>
+      </div>
+      <div id="m4" class="tab-content">
+        <h3 style="margin-top:0">Module 4: Neural Benchmarks (Member 4)</h3>
+        <p><strong>Demo:</strong> Scaling curve par <code>Standard → 2× → 5×</code> switch karein → Parity table mein <strong>Mod-5 Transformer (100% → 50.5%)</strong> dikhayein → PNG/SVG download icon dikhayein.</p>
+        <p><strong>Viva Script:</strong> <em>"PyTorch mein RNN, LSTM aur Transformer train kiye. Transformer Mod-5 par short strings 100% memorize kar leta hai, magar 5× unseen positional waves par 50.5% tukke par gir jata hai."</em></p>
+      </div>
+      <div id="m5" class="tab-content">
+        <h3 style="margin-top:0">Module 5: Extraction &amp; Analysis (Member 5)</h3>
+        <p><strong>Demo:</strong> Side-by-side Target vs Extracted DFA → Equivalence verdict &amp; <code>Test CE</code> button → PCA clusters + Fidelity/Silhouette sweep → <strong>Upload Colab GPU Results (.json)</strong> dropzone.</p>
+        <p><strong>Viva Script:</strong> <em>"Partitioned K-Means se RNN hidden states ko clusters (DFA states) mein badal kar Hopcroft minimize karte hain, aur Product Automaton BFS se infinite strings par equivalence test karte hain."</em></p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section class="chapter" id="ch9">
+      <div class="ch-header"><span class="ch-pill">Chapter 9</span><h2>Real 20-Target Benchmark Results (Verified)</h2></div>
+      <p style="font-size:13.5px;color:var(--muted)">Source: <code>backend/data/benchmark_results.json</code> — 20 Random DFAs (5–50 states) + 3 Parity/Mod targets, <code>N = 1000</code>, zero fake/mock numbers.</p>
+
+      <!-- Inline SVG Accuracy Bar Chart at N=1000 -->
+      <div class="svg-box">
+        <svg viewBox="0 0 760 215" width="760" height="215" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="65" y1="20" x2="65" y2="175" stroke="#475569" stroke-width="1.2"/>
+          <line x1="65" y1="175" x2="740" y2="175" stroke="#475569" stroke-width="1.2"/>
+          <text x="58" y="25" fill="#94a3b8" font-size="10.5" text-anchor="end">100%</text>
+          <text x="58" y="100" fill="#94a3b8" font-size="10.5" text-anchor="end">50%</text>
+          <text x="58" y="178" fill="#94a3b8" font-size="10.5" text-anchor="end">0%</text>
+          <line x1="65" y1="97" x2="740" y2="97" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+          <!-- Bars: scale height = acc * 155 -->
+          <!-- L* 100% -->
+          <rect x="92" y="20" width="56" height="155" rx="5" fill="#a855f7"/>
+          <text x="120" y="14" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+          <text x="120" y="194" fill="currentColor" font-size="11" text-anchor="middle">L* Oracle</text>
+          <!-- EDSM 99.92% -->
+          <rect x="188" y="20.1" width="56" height="154.9" rx="5" fill="#10b981"/>
+          <text x="216" y="14" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">99.9%</text>
+          <text x="216" y="194" fill="currentColor" font-size="11" text-anchor="middle">EDSM</text>
+          <!-- RPNI 99.01% -->
+          <rect x="284" y="21.5" width="56" height="153.5" rx="5" fill="#6366f1"/>
+          <text x="312" y="15" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">99.0%</text>
+          <text x="312" y="194" fill="currentColor" font-size="11" text-anchor="middle">RPNI</text>
+          <!-- RNN 72.36% -->
+          <rect x="380" y="62.8" width="56" height="112.2" rx="5" fill="#f59e0b"/>
+          <text x="408" y="56" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">72.4%</text>
+          <text x="408" y="194" fill="currentColor" font-size="11" text-anchor="middle">RNN</text>
+          <!-- LSTM 68.29% -->
+          <rect x="476" y="69.2" width="56" height="105.8" rx="5" fill="#38bdf8"/>
+          <text x="504" y="63" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">68.3%</text>
+          <text x="504" y="194" fill="currentColor" font-size="11" text-anchor="middle">LSTM</text>
+          <!-- Extracted 66.15% -->
+          <rect x="572" y="72.5" width="56" height="102.5" rx="5" fill="#14b8a6"/>
+          <text x="600" y="66" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">66.2%</text>
+          <text x="600" y="194" fill="currentColor" font-size="11" text-anchor="middle">Extracted</text>
+          <!-- Transformer 60.18% -->
+          <rect x="668" y="81.7" width="56" height="93.3" rx="5" fill="#f43f5e"/>
+          <text x="696" y="75" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">60.2%</text>
+          <text x="696" y="194" fill="currentColor" font-size="11" text-anchor="middle">Transformer</text>
+        </svg>
+        <div class="svg-caption">Figure 7: Standard Test Accuracy @ N = 1000 (Average across 20 random minimal DFAs, 5–50 states).</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Std Acc</th><th>2× Len</th><th>5× Len</th><th>Exact Recovery</th></tr></thead>
+          <tbody>
+            <tr><td><strong>L* (Active Oracle)</strong></td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td><span class="tag tag-green">100%</span></td></tr>
+            <tr><td><strong>EDSM (Blue-Fringe)</strong></td><td><strong>99.92%</strong></td><td><strong>99.56%</strong></td><td><strong>99.39%</strong></td><td><span class="tag tag-green">75% (15/20)</span></td></tr>
+            <tr><td><strong>RPNI</strong></td><td>99.01%</td><td>96.66%</td><td>95.66%</td><td><span class="tag tag-sky">65% (13/20)</span></td></tr>
+            <tr><td>Vanilla RNN</td><td>72.36%</td><td>71.99%</td><td>71.89%</td><td>—</td></tr>
+            <tr><td>LSTM</td><td>68.29%</td><td>68.87%</td><td>69.59%</td><td>—</td></tr>
+            <tr><td>Extracted DFA (RNN)</td><td>66.15%</td><td>67.71%</td><td>68.26%</td><td><span class="tag tag-amber">5% (Target-1: 100%!)</span></td></tr>
+            <tr><td>Transformer Encoder</td><td>60.18%</td><td>56.61%</td><td>56.65%</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout green">
+        <strong>Sab se Zabardast Highlight:</strong> <code>Mod-5</code> par <strong>RPNI &amp; EDSM = 100% / 100%</strong>, jabke <strong>Transformer = 100% (Standard) → 50.5% (5× Length)</strong>! Aur <code>Target-1 (5s)</code> par humne RNN ke hidden states se <strong>100% exact 5-state DFA (1.0 fidelity)</strong> wapas nikal liya!
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section class="chapter" id="ch10">
+      <div class="ch-header"><span class="ch-pill">Chapter 10</span><h2>Top 12 Viva Questions &amp; Ready-Made Answers</h2></div>
+      <input class="viva-search" id="vivaSearch" type="text" placeholder="Search viva questions... (e.g. RPNI, EDSM, Transformer, BFS, L*)" />
+      <div id="vivaList">
+        <details class="qa" open><summary>Is project ka main goal kya hai?</summary><div class="ans">Labelled binary strings (+ / -) dekh kar chhupa hua DFA seekhna, classical state-merging (RPNI, EDSM) ka muqabla neural networks (RNN, LSTM, Transformer) se karna, aur trained RNN ke hidden states se wapas DFA extract karna.</div></details>
+        <details class="qa"><summary>DFA mein "Deterministic" aur "Finite" ka kya matlab hai?</summary><div class="ans">Finite = states ki limited tadaad. Deterministic = har state se har symbol (<code>0</code> ya <code>1</code>) par sirf 1 pakka transition arrow nikalta hai — koi ambiguity nahi.</div></details>
+        <details class="qa"><summary>PTA (Prefix Tree Acceptor) kya hai aur seedha use kyun nahi karte?</summary><div class="ans">PTA saari training strings ka shared prefix tree hai. Wo sirf training data ko ratta mar ke yaad rakhta hai (overfitting). Is liye states merge karke compact DFA banaya jata hai.</div></details>
+        <details class="qa"><summary>RPNI aur EDSM (Blue-Fringe) mein main farq kya hai?</summary><div class="ans">RPNI pehla consistent merge blindly pick karta hai. EDSM saare RED × BLUE pairs test karke highest evidence score (matched labelled overlap) wala merge chunta hai, is liye 75% vs 65% exact recovery deta hai.</div></details>
+        <details class="qa"><summary>Determinization folding aur consistency check kya hai?</summary><div class="ans">Merge karte waqt agar dono states ke same symbol par children hon to unhein bhi recursively merge karna parta hai (folding). Agar <code>+</code> aur <code>-</code> state takra jayein to conflict → merge reject.</div></details>
+        <details class="qa"><summary>2× aur 5× Length Generalization test kyun zaroori hai?</summary><div class="ans">Short unseen test ratta laga kar bhi paas ho sakta hai. 2× aur 5× lambi strings par sirf wahi model jeetta hai jis ne asal finite-state qanoon seekha ho.</div></details>
+        <details class="qa"><summary>Angluin's L* active learning kyun add kiya hai?</summary><div class="ans">L* teacher/oracle se Membership aur Equivalence queries pooch kar hamesha 100% Exact Target DFA Recover karta hai — ye passive algorithms ka theoretical upper bound hai.</div></details>
+        <details class="qa"><summary>Transformer Mod-5 par Standard mein 100% aur 5× par 50.5% kyun laata hai?</summary><div class="ans">Transformer Positional Encoding sine/cosine waves se positions pehchanta hai. 5× length par wo positions kabhi train mein dekhi nahi hotin, is liye attention toot kar tukke (~50%) par gir jati hai.</div></details>
+        <details class="qa"><summary>RNN se DFA kaise extract kiya jata hai?</summary><div class="ans">Hidden states <code>h_t</code> jama karke RNN ke apne decision (<code>p ≥ 0.5</code>) par partition karte hain, alag K-Means clusters (= states) banate hain, transitions majority vote se fill karte hain, aur Hopcroft minimize karte hain.</div></details>
+        <details class="qa"><summary>Fidelity aur Exact Equivalence mein kya farq hai?</summary><div class="ans">Fidelity = Extracted DFA trained RNN ke faislon se kitna match karta hai. Exact Equivalence = Extracted DFA asal secret Target DFA ke infinite strings par barabar hai ya nahi.</div></details>
+        <details class="qa"><summary>Exact Equivalence Test infinite strings ke liye proof kaise deta hai?</summary><div class="ans">Product Automaton BFS saare reachable <code>(q_target, q_learned)</code> pairs check karta hai. Mismatch milte hi shortest counterexample de deta hai; na mile to mathematically proved 100% equivalent!</div></details>
+        <details class="qa"><summary>FastAPI, React aur Google Colab alag-alag kyun use kiye?</summary><div class="ans">FastAPI/Python heavy algorithms aur PyTorch handle karta hai, React/Recharts interactive 5-module UI dikhata hai, aur Colab T4 GPU heavy 20-target benchmark tezi se chala kar <code>benchmark_results.json</code> generate karta hai.</div></details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Theme Toggle
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    themeBtn.textContent = document.body.classList.contains("light")
+      ? "☾ Switch to Dark Mode"
+      : "☀ Switch to Light Mode";
+  });
+
+  // Active TOC highlight on scroll
+  const sections = document.querySelectorAll("section.chapter");
+  const tocLinks = document.querySelectorAll("#toc a");
+  window.addEventListener("scroll", () => {
+    let cur = "";
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 90) cur = sec.id;
+    });
+    tocLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+  });
+
+  // Parity-2 Interactive DFA Simulator
+  function setSim(val) {
+    document.getElementById("simInput").value = val;
+    runParitySim();
+  }
+  function runParitySim() {
+    const raw = document.getElementById("simInput").value.trim();
+    const logEl = document.getElementById("simLog");
+    const q0 = document.getElementById("nodeQ0");
+    const q1 = document.getElementById("nodeQ1");
+    if (/[^01]/.test(raw)) {
+      logEl.innerHTML = '<span style="color:#f43f5e">Sirf 0 aur 1 enter karein (ya khaali chhor dein ε ke liye)!</span>';
+      return;
+    }
+    let state = 0;
+    const steps = ["q0"];
+    for (const ch of raw) {
+      if (ch === "1") state = 1 - state;
+      steps.push(`--${ch}--> q${state}`);
+    }
+    q0.setAttribute("fill", state === 0 ? "rgba(16,185,129,0.45)" : "rgba(16,185,129,0.12)");
+    q0.setAttribute("stroke-width", state === 0 ? "4" : "2");
+    q1.setAttribute("fill", state === 1 ? "rgba(244,63,94,0.45)" : "rgba(244,63,94,0.10)");
+    q1.setAttribute("stroke-width", state === 1 ? "4" : "2");
+    const displayStr = raw === "" ? "ε" : raw;
+    const verdict = state === 0
+      ? '<span class="tag tag-green">ACCEPT (Even 1s)</span>'
+      : '<span class="tag tag-red">REJECT (Odd 1s)</span>';
+    logEl.innerHTML = `String: <strong>"${displayStr}"</strong> &nbsp; ${verdict}<br>Trace: ${steps.join(" ")}`;
+  }
+
+  // Member Presentation Tabs
+  function openTab(evt, id) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    evt.currentTarget.classList.add("active");
+  }
+
+  // Viva Search Filter
+  document.getElementById("vivaSearch").addEventListener("input", (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll("#vivaList details.qa").forEach(d => {
+      d.style.display = d.textContent.toLowerCase().includes(q) ? "" : "none";
+      if (q && d.textContent.toLowerCase().includes(q)) d.open = true;
+    });
+  });
+</script>
+</body>
+</html>
